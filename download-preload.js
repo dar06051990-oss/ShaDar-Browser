@@ -1,0 +1,1 @@
+'use strict';const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('downloadBridge',{command:(a,p)=>ipcRenderer.invoke('download-popup-command',a,p),onDownloads:fn=>ipcRenderer.on('downloads',(_,v)=>fn(v))});

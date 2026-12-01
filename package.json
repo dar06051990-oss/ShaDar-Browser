@@ -1,0 +1,63 @@
+{
+  "name": "personal-browser",
+  "version": "0.6.5",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test.js && node test-adblock.js && node test-translate.js && node test-migration.js && node test-import-file.js && node test-password-manager.js && node test-password-agent.js && node test-vault.js && node test-tab-scroll.js && node test-link-hover.js && node test-downloads.js && node test-popup-order.js && node test-chrome-edit-menu.js && node test-fullscreen.js && node test-browser-actions.js && node test-duplicate-hover.js && node test-saved-hover.js && node test-window-state.js && node test-session-store.js",
+    "build:setup": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "dependencies": {
+    "@ghostery/adblocker": "2.20.1",
+    "qrcode": "1.5.4"
+  },
+  "productName": "ShaDar Browser",
+  "description": "Personal Chromium-based browser with tab islands",
+  "author": "ShaDar",
+  "build": {
+    "appId": "ShaDar.Browser",
+    "productName": "ShaDar Browser",
+    "artifactName": "ShaDar-Browser-Setup-v${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*.js",
+      "!test*.js",
+      "**/*.html",
+      "**/*.css",
+      "ShaDar.ico",
+      "ShaDar.png",
+      "package.json",
+      "README.txt",
+      "!dist/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "ShaDar.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ShaDar Browser",
+      "installerIcon": "ShaDar.ico",
+      "uninstallerIcon": "ShaDar.ico",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

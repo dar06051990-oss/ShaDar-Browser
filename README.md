@@ -1,5 +1,7 @@
 # ShaDar Browser
 
+<img src="ShaDar.png" width="96" alt="ShaDar Browser icon">
+
 **A personal Chromium-based desktop browser with Opera-inspired tab islands and Speed Dial.** Built with Electron for Windows x64. Current version: **0.6.5 (preview)**.
 
 ## Features
@@ -16,11 +18,11 @@
 
 ## Installation (Windows x64)
 
-Use the installer published under Releases when available. The online installer needs internet access to obtain runtime components. The offline installer includes Electron and runtime dependencies. Installers are unsigned; Windows may display a warning.
+Use the installer published under Releases when available. The online installer needs internet access to obtain runtime components. The offline installer built below includes Electron and runtime dependencies. Installers are unsigned; Windows may display a warning.
 
 ## Run from source
 
-Once the source files have been uploaded, install [Node.js LTS](https://nodejs.org/) and run `Start.bat`, or execute:
+Install [Node.js LTS](https://nodejs.org/) and run `Start.bat`, or execute:
 
 ```sh
 npm install
@@ -47,9 +49,9 @@ Ad filtering uses [Ghostery Adblocker](https://github.com/ghostery/adblocker) an
 
 ## Project status
 
-This is a development preview, not a security-audited general-purpose browser. Do not use it for banking, sensitive accounts or other high-risk activities. Windows installer execution, live filtering, translation and credential handling require further integration testing. Chromium extension compatibility, DRM, sync and complete site permissions are not implemented. Automated tests do not replace testing in a real browser.
+This is a development preview, not a security-audited general-purpose browser. Do not use it for banking, sensitive accounts or other high-risk activities. Windows installer execution, live filtering, translation and credential handling require further integration testing. Chromium extension compatibility, DRM, sync and complete site permissions are not implemented. `npm test` runs 19 suites of unit and simulated integration tests; these do not replace testing in a real browser.
 
-The initial source upload and installer release are pending.
+See `README.txt` for development history and `BUILD-README.txt` for Russian-language build instructions.
 
 ## License
 

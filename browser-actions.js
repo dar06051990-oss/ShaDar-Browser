@@ -1,0 +1,6 @@
+'use strict';
+function cycleTab(tabs,active,step){if(!tabs.length)return null;const i=tabs.findIndex(t=>t.id===active);return tabs[(Math.max(0,i)+step+tabs.length)%tabs.length].id;}
+function closeTargets(tabs,id,kind){const i=tabs.findIndex(t=>t.id===id);if(i<0)return [];return (kind==='right'?tabs.slice(i+1):tabs.filter(t=>t.id!==id)).map(t=>t.id);}
+// Prefer a real HTML video; direct browser menu action provides user activation.
+async function videoAction(kind){const videos=[...document.querySelectorAll('video')].filter(v=>v.readyState>0&&v.videoWidth>0).sort((a,b)=>{const area=v=>{const r=v.getBoundingClientRect();return Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0))*Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))};return Number(a.paused)-Number(b.paused)||area(b)-area(a)});const v=videos[0];if(kind==='pip'&&document.pictureInPictureElement){await document.exitPictureInPicture();return true}if(!v)return false;if(kind==='pip'){if(!document.pictureInPictureEnabled||v.disablePictureInPicture||!v.requestPictureInPicture)return false;await v.requestPictureInPicture();return true}if(kind==='fullscreen'){if(document.fullscreenElement){await document.exitFullscreen();return true}if(!v.requestFullscreen)return false;await v.requestFullscreen();return true}return false;}
+module.exports={cycleTab,closeTargets,videoAction};

@@ -1,0 +1,25 @@
+node_modules/
+dist/
+out/
+coverage/
+*.log
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.csv
+*.exe
+*.msi
+*.zip
+browser-state.json*
+password-vault.bin*
+password-settings.json
+translate-settings.json
+window-state.json
+download-history.json
+filters/
+PersonalBrowser/
+User Data/
+.DS_Store
+Thumbs.db

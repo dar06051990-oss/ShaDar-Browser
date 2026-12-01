@@ -1,0 +1,16 @@
+'use strict';
+// Executed in a private Electron isolated world, never in the site's JS world.
+function installAgent(){
+ if(globalThis.__pbTranslate)return true;
+ const blocked='script,style,noscript,textarea,input,select,option,pre,code,kbd,samp,svg,math,canvas,iframe,object,embed,[contenteditable]:not([contenteditable="false"]),[translate="no"],.notranslate,[hidden],[aria-hidden="true"],form';
+ let token='',next=0,observer=null,queue=new Set(),records=new Map(),byNode=new WeakMap();
+ function eligible(n){const p=n.parentElement;if(!n.isConnected||!p||p.closest(blocked)||p.isContentEditable)return false;const text=n.data.trim();if(!text||text.length>12000||!/[\p{L}]/u.test(text)||/^(?:https?:\/\/|www\.|\S+@\S+\.)/i.test(text))return false;return p.getClientRects().length>0&&getComputedStyle(p).visibility==='visible'}
+ function scan(root){if(!root)return;if(root.nodeType===3){if(queue.size<20000)queue.add(root);return}if(root.nodeType!==1&&root.nodeType!==9)return;if(root.nodeType===1&&root.closest(blocked))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(queue.size<20000&&(n=w.nextNode()))queue.add(n)}
+ function stop(){observer?.disconnect();observer=null;for(const r of records.values())if(r.done&&r.node.isConnected&&r.node.data===r.done)r.node.data=r.original;queue.clear();records.clear();byNode=new WeakMap();token='';return true}
+ function start(t){stop();token=t;next=0;scan(document.body);observer=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const r=byNode.get(m.target);if(r&&m.target.data===r.done)continue;scan(m.target)}else if(m.type==='attributes'){scan(m.target)}else for(const n of m.addedNodes)scan(n)}});if(document.body)observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','style','class','aria-hidden']});return true}
+ function collect(t,limit=32){if(token!==t)return null;const out=[];let inspected=0;for(const n of queue){queue.delete(n);if(++inspected>5000){queue.add(n);break}const r=byNode.get(n);if(r&&(n.data===r.original||n.data===r.done))continue;if(r){records.delete(r.id);byNode.delete(n)}if(!eligible(n))continue;const rec={id:++next,node:n,original:n.data,done:null};records.set(rec.id,rec);byNode.set(n,rec);out.push({id:rec.id,text:n.data.trim()});if(out.length>=limit)break}if(records.size>8000){for(const [id,r] of records)if(!r.node.isConnected)records.delete(id)}return out}
+ function apply(t,items){if(token!==t)return false;for(const x of items){const r=records.get(x.id);if(!r||!r.node.isConnected||r.node.data!==r.original||typeof x.text!=='string')continue;const a=r.original.match(/^\s*/)[0],b=r.original.match(/\s*$/)[0];r.done=a+x.text.trim()+b;r.node.data=r.done}return true}
+ function info(){let lang=(document.documentElement.lang||document.querySelector('meta[http-equiv="content-language"]')?.content||'').trim().toLowerCase().split(/[-_,;]/)[0];if(!/^[a-z]{2,3}$/.test(lang))lang='';if(!lang){const sample=(document.body?.innerText||'').slice(0,2500);if(/[а-яё]/i.test(sample))lang='ru';else if((sample.match(/\b(?:the|and|with|you|for|this|from|your|are|is|of|to)\b/gi)||[]).length>=4)lang='en'}return lang}
+ globalThis.__pbTranslate={start,stop,collect,apply,info};return true;
+}
+module.exports={installAgent};
